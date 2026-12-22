@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>注册 · 随手账</title>
+    <link rel="icon" href="logo/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/design.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body class="auth-page" data-page="register">
+    <div class="auth-shell">
+      <div id="backend-banner" class="banner hidden" role="status"></div>
+      <div class="auth-card">
+        <div class="brand-lockup"><img src="logo/logo.svg" alt="随手账标志" />随手账</div>
+        <h1>注册</h1>
+        <p class="lead">创建一个只属于你的账本账号。</p>
+        <div id="flash" class="flash hidden"></div>
+        <form id="register-form">
+          <div class="field">
+            <label for="username">用户名</label>
+            <input id="username" name="username" autocomplete="username" required minlength="3" maxlength="32" />
+          </div>
+          <div class="field">
+            <label for="password">密码</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" required minlength="6" maxlength="72" />
+          </div>
+          <div class="field">
+            <label for="password2">确认密码</label>
+            <input id="password2" name="password2" type="password" autocomplete="new-password" required minlength="6" maxlength="72" />
+          </div>
+          <button class="btn" type="submit" id="submit-btn">注册</button>
+        </form>
+        <p class="auth-switch">已经有账号？<a href="login.html">去登录</a></p>
+      </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/register.js"></script>
+  </body>
+</html>

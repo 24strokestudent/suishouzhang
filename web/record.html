@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>记一笔 · 随手账</title>
+    <link rel="icon" href="logo/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/design.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body data-page="record">
+    <header class="topbar">
+      <a class="brand" href="index.html"><img src="logo/logo.svg" alt="" />随手账</a>
+      <nav>
+        <a href="index.html" data-nav="home"><svg class="i" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.2v10.3a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.2"/><path d="M9.5 20.5v-6h5v6"/></svg>首页</a>
+        <a href="records.html" data-nav="records"><svg class="i" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="17" rx="2.5"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg>流水</a>
+        <a href="record.html" data-nav="record"><svg class="i" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5h15"/><path d="M14.8 4.2a1.9 1.9 0 0 1 2.7 2.7L8.6 15.8l-3.6.9.9-3.6z"/></svg>记一笔</a>
+        <a href="categories.html" data-nav="categories"><svg class="i" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>分类</a>
+      </nav>
+      <div class="topbar-user">
+        <span class="avatar" id="user-avatar" aria-hidden="true"></span>
+        <span class="user-name" id="current-user"></span>
+        <button type="button" class="btn btn-ghost btn-small" id="logout-btn"><svg class="i" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.5H6.5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1H14"/><path d="M10.5 12H20"/><path d="m16.8 8.8 3.2 3.2-3.2 3.2"/></svg>退出</button>
+      </div>
+    </header>
+    <div id="backend-banner" class="banner hidden" role="status"></div>
+    <main class="page">
+      <div class="page-head">
+        <div>
+          <h1 id="form-title">记一笔</h1>
+          <p>填写金额、类型、分类、日期和备注。</p>
+        </div>
+        <a class="btn btn-secondary" href="records.html">返回流水</a>
+      </div>
+
+      <section class="panel record-panel">
+        <div id="flash" class="flash hidden"></div>
+        <form id="record-form" class="form-grid">
+          <div class="field">
+            <label for="amount">金额（元）</label>
+            <input id="amount" name="amount" type="number" min="0.01" step="0.01" required />
+          </div>
+          <div class="field">
+            <label for="type">类型</label>
+            <select id="type" name="type" required>
+              <option value="expense">支出</option>
+              <option value="income">收入</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="category_id">分类</label>
+            <select id="category_id" name="category_id" required>
+              <option value="">请选择分类</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="occurred_on">日期</label>
+            <input id="occurred_on" name="occurred_on" type="date" required />
+          </div>
+          <div class="field full">
+            <label for="note">备注</label>
+            <textarea id="note" name="note" maxlength="200" placeholder="可选，例如午饭、工资"></textarea>
+          </div>
+          <div class="field full">
+            <button class="btn" type="submit" id="submit-btn">保存</button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <script src="js/api.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/record-form.js"></script>
+    <script src="js/skin.js"></script>
+  </body>
+</html>

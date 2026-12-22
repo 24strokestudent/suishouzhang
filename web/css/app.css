@@ -1,0 +1,62 @@
+/* 随手账 · 第六稿前端适配层
+   design.css / tokens.css 原样复制自 designmd-v6/mockups/。
+   本文件只把现有脚本生成的类名（.tag、.empty、.btn-secondary/.btn-danger 行操作、.inline-edit 等）对齐到第六稿的样式，不改变任何脚本逻辑。 */
+
+button, input, select, textarea { font-family: inherit; }
+.btn { cursor: pointer; }
+a.btn { text-decoration: none; }
+
+/* 类型标签：现有脚本输出 <span class="tag income|expense">，第六稿为纯文字颜色 */
+.tag { display: inline; padding: 0; border-radius: 0; background: none; font-weight: 500; font-size: 14px; }
+.tag::before { content: none; }
+.tag.income { background: none; color: var(--yellow-text); }
+.tag.expense { background: none; color: var(--red-text); }
+
+/* 金额列右对齐（表头没有 num 类，用列位置对齐：日期、类型、分类、金额…） */
+table thead th:nth-child(4), table tbody td.amount { text-align: right; padding-right: 24px; }
+
+/* 行操作：编辑 / 删除 / 重命名 为无底色文字按钮 */
+.row-actions .btn { display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent; font-size: 14px; font-weight: 400; transition: background-color 120ms ease-out; }
+.row-actions .btn-secondary { color: var(--blue-text); }
+.row-actions .btn-secondary:hover { background: var(--hover-blue); border-color: transparent; color: var(--blue-text); }
+.row-actions .btn-danger { background: transparent; color: var(--red-text); }
+.row-actions .btn-danger:hover { background: var(--red-soft); }
+.category-list .row-actions .btn { font-size: 14px; }
+
+/* 分页按钮保持描边 / 幽灵样式 */
+.pagination .btn.btn-small { height: 32px; padding: 0 14px; border-radius: var(--rounded-full); font-size: 13px; font-weight: var(--font-weight-label-md); gap: 4px; }
+.pagination .btn-secondary { background: var(--paper); border: 1px solid var(--outline); color: var(--blue-text); }
+.pagination .btn-secondary:hover { background: var(--bg); border-color: #BDC1C6; }
+.pagination .btn-secondary:disabled { background: var(--paper); border-color: var(--divider); color: var(--muted); }
+.pagination .btn-ghost { border: 1px solid transparent; }
+.pagination .chev { width: 16px; height: 16px; }
+
+/* 分类重命名时的行内编辑 */
+.inline-edit { display: flex; align-items: center; gap: 8px; width: 100%; }
+.inline-edit input { height: 36px; flex: 1 1 auto; }
+.inline-edit .btn { height: 36px; padding: 0 16px; }
+.inline-edit .btn-secondary { background: var(--paper); border-color: var(--outline); color: var(--blue-text); }
+
+/* 空状态：现有脚本输出 <td class="empty"> / <li class="empty">，用第六稿的错叠色块标志做插图 */
+td.empty, .category-list li.empty { display: table-cell; text-align: center; padding: 150px 16px 56px; color: var(--ink); font-size: var(--text-body-md); font-weight: 500; background: url("../logo/logo.svg") no-repeat center 48px / 96px 92px; border-bottom: 0; }
+.category-list li.empty { display: block; padding: 140px 8px 64px; background-position: center 40px; }
+td.empty:not([data-empty-msg]), .category-list li.empty:not([data-empty-msg]) { background-image: none; padding: 40px 16px; color: var(--muted); font-weight: 400; }
+td.empty[data-empty-sub]::after, .category-list li.empty[data-empty-sub]::after { content: attr(data-empty-sub); display: block; margin-top: 8px; color: var(--muted); font-size: var(--text-body-sm); font-weight: 400; }
+tbody tr:hover td.empty { background-color: transparent; }
+
+/* 头像：没有用户名时不显示 */
+.avatar:empty { display: none; }
+
+/* 窄屏 */
+@media (max-width: 960px) {
+  .topbar { grid-template-columns: auto 1fr; gap: 16px; height: auto; padding: 10px 16px; flex-wrap: wrap; }
+  .topbar nav { flex-wrap: wrap; }
+  .page { padding-left: 16px; padding-right: 16px; }
+  .summary-grid, .category-grid { grid-template-columns: 1fr; }
+  .filters { grid-template-columns: 1fr 1fr; }
+  .auth-shell { width: auto; max-width: 440px; padding-left: 16px; padding-right: 16px; }
+}
+
+/* 金额前的正负号：现有脚本只输出数字，第六稿收入带 +、支出带 − */
+td.amount.income::before { content: "+"; }
+td.amount.expense::before { content: "−"; }

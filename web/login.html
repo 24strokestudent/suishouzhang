@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>登录 · 随手账</title>
+    <link rel="icon" href="logo/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/design.css" />
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body class="auth-page" data-page="login">
+    <div class="auth-shell">
+      <div id="backend-banner" class="banner hidden" role="status"></div>
+      <div class="auth-card">
+        <div class="brand-lockup"><img src="logo/logo.svg" alt="随手账标志" />随手账</div>
+        <h1>登录</h1>
+        <p class="lead">记下每一笔收入和支出。接口由你自己的 Gin 后端提供。</p>
+        <div id="flash" class="flash hidden"></div>
+        <form id="login-form">
+          <div class="field">
+            <label for="username">用户名</label>
+            <input id="username" name="username" autocomplete="username" required maxlength="32" />
+          </div>
+          <div class="field">
+            <label for="password">密码</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="72" />
+          </div>
+          <button class="btn" type="submit" id="submit-btn">登录</button>
+        </form>
+        <p class="auth-switch">还没有账号？<a href="register.html">去注册</a></p>
+      </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/login.js"></script>
+  </body>
+</html>

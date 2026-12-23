@@ -36,3 +36,8 @@ python3 -m http.server 8080 --directory web
 1. 按 `API.md` 实现 `/api` 路由。
 2. 先注册 API，再把 `web/` 作为静态目录托管。
 3. 登录成功后，前端会保存 token，并在后续请求里带上 `Authorization: Bearer <token>`。
+
+## 协作开发
+
+- **项目负责人 / 主开发者**：`24strokestudent`
+- **AI 研发搭档**：哈基米（Antigravity）—— 需求梳理、代码 Review、数据库设计与测试编写协作

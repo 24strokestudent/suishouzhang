@@ -1,7 +1,10 @@
 package main
 
 import (
+	"errors"
+	"log"
 	"net/http"
+	"os"
 	"path"
 	"path/filepath"
 	"strings"
@@ -11,6 +14,7 @@ import (
 	"unicode/utf8"
 
 	"github.com/gin-gonic/gin"
+	"golang.org/x/crypto/bcrypt"
 )
 
 type RegisterRequest struct {
@@ -18,12 +22,21 @@ type RegisterRequest struct {
 	Password string `json:"password"`
 }
 type LoginRequest struct {
-	Userid   int    `json:"user_id"`
 	Password string `json:"password"`
 	Username string `json:"username"`
 }
 
 func main() {
+	s := os.Getenv("DB_URL")
+	if s == "" {
+		s = "postgresql://root:secret@localhost:5432/suishouzhang?sslmode=disable"
+
+	}
+	err := store.InitDB(s)
+	if err != nil {
+		log.Fatal(err)
+
+	}
 	r := gin.Default()
 
 	r.POST("/api/auth/register", func(c *gin.Context) {
@@ -50,13 +63,18 @@ func main() {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "错误密码太短"})
 			return
 		}
-		if utf8.RuneCountInString(P) > 72 {
+		if len(P) > 72 {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "错误密码太长"})
 			return
 		}
 		user, errs := store.CreateUser(S, P)
 		if errs != nil {
-			c.JSON(http.StatusConflict, gin.H{"error": "用户名已存在"})
+			if errors.Is(errs, store.ErrUserExists) {
+				c.JSON(http.StatusConflict, gin.H{"error": "用户名已存在"})
+				return
+
+			}
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "服务器内部错误"})
 			return
 		}
 
@@ -79,9 +97,19 @@ func main() {
 		}
 
 		user, errs := store.GetUserByName(S)
-		if errs != nil || user.Password != P {
+		if errs != nil {
+			if errors.Is(errs, store.ErrUserNotFound) {
+				c.JSON(http.StatusUnauthorized, gin.H{"error": "用户名或密码错误"})
+				return
+
+			}
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "服务器内部错误"})
+			return
+		}
+		if err := bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(P)); err != nil {
 			c.JSON(http.StatusUnauthorized, gin.H{"error": "用户名或密码错误"})
 			return
+
 		}
 		token := util.RandomString(32)
 		errs = store.SaveToken(S, token)
@@ -97,19 +125,17 @@ func main() {
 
 	auth.GET("/auth/me", func(c *gin.Context) {
 
-
-		c.JSON(http.StatusOK, gin.H{"id":c.GetInt64("user_id"), "username": c.GetString("username")})
+		c.JSON(http.StatusOK, gin.H{"id": c.GetInt64("user_id"), "username": c.GetString("username")})
 	})
 	auth.POST("/auth/logout", func(c *gin.Context) {
 
-
-		token:=c.MustGet("token").(string)
-		user,errs :=store.DeleteToken(token)
+		token := c.MustGet("token").(string)
+		user, errs := store.DeleteToken(token)
 		if errs != nil {
-			c.JSON(http.StatusInternalServerError, gin.H{"error":"服务器错误"})
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "服务器错误"})
 			return
 		}
-		c.JSON(http.StatusOK, gin.H{"ok": true,"user":user})
+		c.JSON(http.StatusOK, gin.H{"ok": true, "user": user})
 
 	})
 	r.NoRoute(func(c *gin.Context) {

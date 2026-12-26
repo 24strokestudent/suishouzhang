@@ -53,7 +53,7 @@ func ListCategories(userID int64, categoryType string) ([]Category, error) {
 	} else {
 		rows, err = DB.ListCategoriesByType(context.Background(), db.ListCategoriesByTypeParams{
 			UserID: userID,
-			Type:   "categoryType",
+			Type:   categoryType,
 		})
 		if err != nil {
 			return nil, err
